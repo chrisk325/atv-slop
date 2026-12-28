@@ -1,0 +1,5 @@
+<resources>
+    <string name="edit_hint_carrying">Move with the arrows  ·  OK to place  ·  Back when done</string>
+    <string name="edit_hint_idle">OK to pick up  ·  Hold OK for more  ·  Back when done</string>
+    <string name="status_control_center">Control Center</string>
+</resources>
