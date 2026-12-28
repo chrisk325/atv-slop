@@ -108,6 +108,21 @@ class ArtLoader(private val context: Context, private val apps: AppsRepository) 
         }
     }
 
+    /**
+     * A finished picture, such as a card with its text, put together off the main thread. [draw] can
+     * load images in ordinary memory; when it returns null nothing is remembered and the next call
+     * tries again.
+     */
+    suspend fun composed(
+        key: String,
+        draw: suspend (load: suspend (uri: String, width: Int) -> Bitmap?) -> Bitmap?,
+    ): ImageBitmap? {
+        images.get(key)?.let { return it }
+        return withContext(worker) {
+            draw(::fetch)?.toGpu()?.asImageBitmap()?.also { images.put(key, it) }
+        }
+    }
+
     /** Portrait posters sit on a blurred copy of themselves instead of being cropped to a strip. */
     private fun letterbox(poster: Bitmap): Bitmap {
         val w = 1280
