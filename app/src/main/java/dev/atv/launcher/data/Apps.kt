@@ -8,10 +8,15 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
+import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.AdaptiveIconDrawable
@@ -235,22 +240,51 @@ class AppsRepository(private val context: Context) {
                 source.draw(this)
             }
         }
-        val edge = if (banner != null) art.edgeColor() else tileBacking(art.averageColor())
         val x = (w - aw) / 2f
         val y = h * 0.36f - ah / 2f
+        val backdrop = if (banner != null) art.extended(x / w, y / h, aw / w.toFloat()) else null
         return drawBitmap(w, h) {
-            fillGradient(edge, w, h)
-            if (banner != null) art.featherEdges()
-            drawBitmap(art, x, y, Paint(Paint.FILTER_BITMAP_FLAG))
+            val smooth = Paint(Paint.FILTER_BITMAP_FLAG)
+            if (backdrop != null) {
+                drawBitmap(backdrop, null, Rect(0, 0, w, h), smooth)
+                backdrop.recycle()
+                art.featherEdges()
+            } else {
+                fillGradient(tileBacking(art.averageColor()), w, h)
+            }
+            drawBitmap(art, x, y, smooth)
             art.recycle()
         }
     }
 
+    /**
+     * A small, soft 16:9 picture in which this banner's outermost colours continue outwards from
+     * where it will be drawn. The sharp banner on top then has no visible outline.
+     */
+    private fun Bitmap.extended(left: Float, top: Float, widthFraction: Float): Bitmap {
+        val w = 192
+        val h = 108
+        val source = this
+        val scale = w * widthFraction / width
+        val small = drawBitmap(w, h) {
+            drawColor(tileBacking(source.averageColor()))
+            drawPaint(Paint(Paint.FILTER_BITMAP_FLAG).apply {
+                shader = BitmapShader(source, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+                    setLocalMatrix(Matrix().apply {
+                        setScale(scale, scale)
+                        postTranslate(left * w, top * h)
+                    })
+                }
+            })
+        }
+        return small.blurred(radius = 7).also { small.recycle() }
+    }
+
     private fun Bitmap.featherEdges() {
         val canvas = Canvas(this)
-        val f = 0.16f
+        val f = 0.08f
         val clear = Paint().apply {
-            xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.DST_IN)
+            xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
         }
         val stops = floatArrayOf(0f, f, 1f - f, 1f)
         val colors = intArrayOf(0, Color.BLACK, Color.BLACK, 0)
@@ -299,21 +333,6 @@ class AppsRepository(private val context: Context) {
         }
         if (tiny !== this) tiny.recycle()
         return if (n == 0L) 0xFF3A3A3C.toInt() else Color.rgb((r / n).toInt(), (g / n).toInt(), (b / n).toInt())
-    }
-
-    private fun Bitmap.edgeColor(): Int {
-        var r = 0; var g = 0; var b = 0; var n = 0
-        fun add(x: Int, y: Int) {
-            val c = getPixel(x, y)
-            if (Color.alpha(c) < 200) return
-            r += Color.red(c); g += Color.green(c); b += Color.blue(c); n++
-        }
-        for (i in 0 until 24) {
-            val x = i * (width - 1) / 23
-            val y = i * (height - 1) / 23
-            add(x, 1); add(x, height - 2); add(1, y); add(width - 2, y)
-        }
-        return if (n == 0) tileBacking(averageColor()) else Color.rgb(r / n, g / n, b / n)
     }
 
     /** A pleasant tile colour derived from an icon: never blinding white, never pure grey mud. */

@@ -83,7 +83,7 @@ fun Label(
 class Palette(val dark: Boolean) {
     val text = if (dark) Color.White else Color(0xFF111114)
     val secondary = if (dark) Color(0x99FFFFFF) else Color(0x99000000)
-    val glassTint = if (dark) Color(0x66242428) else Color(0x70F2F2F7)
+    val glassTint = if (dark) Color(0x4D303034) else Color(0x70F2F2F7)
     val panelTint = if (dark) Color(0xA6222226) else Color(0xB8F2F2F7)
     val panelSolid = if (dark) Color(0xF22A2A2E) else Color(0xF5EDEDF2)
     val rowFill = if (dark) Color(0x1FFFFFFF) else Color(0x14000000)

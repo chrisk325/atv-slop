@@ -257,12 +257,15 @@ private class Scrim(private vararg val stops: Pair<Float, Color>) {
     }
 }
 
+/** Follows the brightness measured down the edge of tvOS 26's Home Screen. */
 private val DarkScrim = Scrim(
     0f to Color.Transparent,
-    0.18f to Color(0x12000000),
-    0.38f to Color(0x4D000000),
-    0.60f to Color(0xA3000000),
-    0.82f to Color(0xDE000000),
+    0.20f to Color(0x0D000000),
+    0.38f to Color(0x33000000),
+    0.50f to Color(0x57000000),
+    0.62f to Color(0x7D000000),
+    0.74f to Color(0xA8000000),
+    0.86f to Color(0xD1000000),
     1f to Color(0xEE000000),
 )
 
@@ -290,11 +293,11 @@ private const val SCRIM_LENGTH = 0.45f
 
 /** Where the scrim begins, as a fraction of the height. */
 private const val SCRIM_DOCK = 0.56f
-private const val SCRIM_CARDS = 0.51f
+private const val SCRIM_CARDS = 0.54f
 private const val SCRIM_GRID = 0.38f
 
 /** Bright artwork needs the scrim to reach up behind the titles of the card rows. */
-private const val SCRIM_BRIGHT = 0.18f
+private const val SCRIM_BRIGHT = 0.14f
 
 private const val CORNER_WIDTH = 1250f
 private const val CORNER_HEIGHT = 560f
