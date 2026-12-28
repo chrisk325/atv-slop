@@ -4,13 +4,15 @@ A Home Screen for Android TV that looks, moves and behaves like tvOS 26: a glass
 artwork, Continue Watching right where you focus an app, springy icons, folders, Control Center and an app
 switcher. It is built to stay smooth on small 32-bit TVs with little memory.
 
-![Home Screen with the dock and Continue Watching](docs/images/home.png)
+![Home Screen with the dock and Continue Watching](docs/images/home.jpg)
 
 | | |
 | --- | --- |
-| ![App grid](docs/images/grid.png) | ![Control Center](docs/images/control-center.png) |
-| ![Rearranging icons](docs/images/edit.png) | ![Folder](docs/images/folder.png) |
-| ![Settings](docs/images/settings.png) | |
+| ![Continue Watching](docs/images/continue-watching.jpg) | ![Full-screen Top Shelf](docs/images/full-screen.jpg) |
+| ![App grid](docs/images/grid.jpg) | ![Hold OK for the menu](docs/images/menu.jpg) |
+| ![Rearranging icons](docs/images/edit.jpg) | ![Folder](docs/images/folder.jpg) |
+| ![Control Center](docs/images/control-center.jpg) | ![App switcher](docs/images/app-switcher.jpg) |
+| ![Settings](docs/images/settings.jpg) | |
 
 ## Install
 
