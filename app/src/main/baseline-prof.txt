@@ -1,0 +1,8 @@
+# Compiled ahead of time when the app is installed, so the first scroll is as smooth as the hundredth.
+# Compose ships its own rules; these cover the launcher and the glass library.
+HSPLdev/atv/launcher/**->**(**)**
+Ldev/atv/launcher/**;
+HSPLcom/kyant/backdrop/**->**(**)**
+Lcom/kyant/backdrop/**;
+HSPLcom/kyant/shapes/**->**(**)**
+Lcom/kyant/shapes/**;
