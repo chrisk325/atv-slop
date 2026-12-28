@@ -111,7 +111,7 @@ class DefaultHome(private val context: Context) {
     }.filter { it.resolveActivity(context.packageManager) != null }
 
     val adbCommand: String
-        get() = "adb shell cmd package set-home-activity ${context.packageName}/.HomeActivity"
+        get() = "adb shell cmd package set-home-activity ${context.packageName}/dev.atv.launcher.HomeActivity"
 }
 
 /** Permissions that Android keeps on dedicated settings pages. */

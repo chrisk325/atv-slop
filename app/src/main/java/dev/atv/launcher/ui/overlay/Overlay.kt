@@ -75,7 +75,7 @@ class OverlayStack {
 
 @Composable
 fun OverlayLayer(stack: OverlayStack, backdrop: Backdrop?) {
-    for (overlay in stack.items) {
+    for ((index, overlay) in stack.items.withIndex()) {
         key(overlay) {
             LaunchedEffect(overlay.closing) {
                 if (overlay.closing) {
@@ -86,7 +86,9 @@ fun OverlayLayer(stack: OverlayStack, backdrop: Backdrop?) {
                     overlay.presence.animateTo(1f, Motion.overlayIn)
                 }
             }
-            Box(Modifier.fillMaxSize()) { overlay.Content(if (overlay.usesBackdrop) backdrop else null) }
+            // Above an opaque page there is no Home Screen to see through, so panels turn solid.
+            val seesHome = overlay.usesBackdrop && stack.items.take(index).all { it.usesBackdrop }
+            Box(Modifier.fillMaxSize()) { overlay.Content(if (seesHome) backdrop else null) }
         }
     }
 }
