@@ -39,11 +39,15 @@
         <provider android:authorities="android.media.tv" />
     </queries>
 
-    <!-- Artwork addresses come from other apps and some are still plain http. -->
+    <!--
+        Artwork addresses come from other apps and some are still plain http.
+        Back is handled as a key (press and hold differ), so it must keep arriving as one.
+    -->
     <application
         android:name=".LauncherApp"
         android:allowBackup="true"
         android:banner="@drawable/banner"
+        android:enableOnBackInvokedCallback="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="false"

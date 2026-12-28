@@ -59,7 +59,9 @@ enum class Area {
 
 /** An app opening out of (or closing back into) [from], a rectangle in 1920x1080 points. */
 @Stable
-class LaunchZoom(val id: String, val from: Rect, val corner: Float) {
+class LaunchZoom(val id: String, from: Rect, corner: Float) {
+    var from by mutableStateOf(from)
+    var corner by mutableFloatStateOf(corner)
     val progress = Animatable(0f)
 }
 
@@ -481,7 +483,16 @@ class HomeState(
     /** Called when Home is in front again: the app shrinks back into its icon. */
     fun onReturn() {
         resumed = true
-        if (zoom != null) shrinkBack()
+        val current = zoom ?: return
+        if (overlays.isEmpty) {
+            // The app may have been opened from somewhere that is gone now, like the switcher.
+            val home = if (layout.slotOf(current.id) != null) current.id else layout.folderContaining(current.id)?.id
+            if (home != null) {
+                current.from = tileRect(home)
+                current.corner = metrics.corner * current.from.width / metrics.iconWidth
+            }
+        }
+        shrinkBack()
     }
 
     private fun shrinkBack() {
