@@ -1,0 +1,27 @@
+<resources>
+    <style name="Theme.Launcher" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowAnimationStyle">@style/HomeAnimations</item>
+    </style>
+
+    <!-- Home itself does the zooming; the system only needs to swap windows quietly. -->
+    <style name="HomeAnimations" parent="android:Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/app_enter</item>
+        <item name="android:activityCloseEnterAnimation">@anim/app_enter</item>
+        <item name="android:taskOpenEnterAnimation">@anim/app_enter</item>
+        <item name="android:taskToFrontEnterAnimation">@anim/app_enter</item>
+        <item name="android:taskCloseEnterAnimation">@anim/app_enter</item>
+        <item name="android:taskToBackEnterAnimation">@anim/app_enter</item>
+        <item name="android:wallpaperOpenEnterAnimation">@anim/app_enter</item>
+        <item name="android:wallpaperCloseEnterAnimation">@anim/app_enter</item>
+    </style>
+
+    <style name="Theme.Launcher.Overlay" parent="Theme.Launcher">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackground">@null</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>
