@@ -232,6 +232,17 @@ class AppsRepository(private val context: Context) {
         val info = app.component?.let { runCatching { pm.getActivityInfo(it, 0) }.getOrNull() } ?: return null
         val banner = info.loadBannerOrNull()
         val source = banner ?: runCatching { info.loadIcon(pm) }.getOrNull() ?: return null
+        if (source is AdaptiveIconDrawable && source.background != null && source.foreground != null) {
+            return drawBitmap(w, h) {
+                drawColor(Color.BLACK)
+                source.background.setBounds(0, (h - w) / 2, w, (h + w) / 2)
+                source.background.draw(this)
+                val side = (h * 0.66f).roundToInt()
+                val top = (h * 0.36f).roundToInt() - side / 2
+                source.foreground.setBounds((w - side) / 2, top, (w + side) / 2, top + side)
+                source.foreground.draw(this)
+            }
+        }
         val aw = if (banner != null) (w * 0.42f).roundToInt() else (h * 0.40f).roundToInt()
         val ah = if (banner != null) aw * 9 / 16 else aw
         val art = drawBitmap(aw, ah) {
