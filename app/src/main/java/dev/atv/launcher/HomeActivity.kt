@@ -76,17 +76,18 @@ class HomeActivity : ComponentActivity(), HostActions {
         super.onStart()
         visible = true
         visibleSince = SystemClock.uptimeMillis()
-        state.onReturn()
     }
 
     override fun onResume() {
         super.onResume()
+        state.onReturn()
         graph.refreshAccess()
         restartIdleTimer()
     }
 
     override fun onPause() {
         super.onPause()
+        state.resumed = false
         idleJob?.cancel()
         remote.reset()
     }

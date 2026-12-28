@@ -138,6 +138,12 @@ class HomeState(
     private var lastFocusedMotion: String? = null
     private var launchJob: Job? = null
 
+    /** From pressing OK until the app has taken over (or failed to); input is ignored meanwhile. */
+    private var launching = false
+
+    /** Set by the activity: false while another app is in front. */
+    var resumed = false
+
     fun motion(id: String): TileMotion = motions.getOrPut(id) {
         val (column, row) = position(layout.slotOf(id) ?: Slot(Zone.Grid, 0))
         TileMotion(scope, column, row, id.hashCode())
@@ -253,6 +259,7 @@ class HomeState(
     }
 
     override fun onMove(dir: Dir, repeat: Boolean) {
+        if (launching) return
         val moved = when (area) {
             Area.Icons -> if (carriedId != null) carry(dir) else moveIcons(dir)
             Area.Cards -> moveCards(dir)
@@ -348,6 +355,7 @@ class HomeState(
 
     override fun onSelect() {
         onSelectCancel()
+        if (launching) return
         graph.sounds.play(Sound.Select)
         when (area) {
             Area.Icons -> {
@@ -364,6 +372,7 @@ class HomeState(
 
     override fun onHoldSelect(): Boolean {
         onSelectCancel()
+        if (launching) return false
         when (area) {
             Area.Icons -> {
                 val id = focusedId ?: return false
@@ -396,6 +405,7 @@ class HomeState(
 
     /** Like the Menu button on tvOS: step out, then to the first dock app, then screen saver. */
     override fun onBack() {
+        if (launching) return
         graph.sounds.play(Sound.Back)
         when {
             editing -> stopEditing()
@@ -446,7 +456,7 @@ class HomeState(
 
     /** The icon grows to fill the screen while the app starts underneath the animation. */
     private fun launch(id: String, intent: Intent, from: Rect) {
-        if (zoom != null) return
+        if (launching) return
         graph.rememberLaunch(id)
         if (settings.reduceMotion) {
             actions.open(intent)
@@ -454,28 +464,33 @@ class HomeState(
         }
         val next = LaunchZoom(id, from, metrics.corner * from.width / metrics.iconWidth)
         zoom = next
+        launching = true
         launchJob?.cancel()
         launchJob = scope.launch {
             launch { next.progress.animateTo(1f, Motion.zoom) }
             delay(230)
-            if (!actions.open(intent)) shrinkBack()
+            if (actions.open(intent)) {
+                // Normally the app covers us long before this; if it never showed up, recover.
+                delay(2500)
+                if (!resumed) return@launch
+            }
+            shrinkBack()
         }
     }
 
-    /** Called when Home becomes visible again: the app shrinks back into its icon. */
+    /** Called when Home is in front again: the app shrinks back into its icon. */
     fun onReturn() {
+        resumed = true
         if (zoom != null) shrinkBack()
     }
 
     private fun shrinkBack() {
         val current = zoom ?: return
+        launching = false
         launchJob?.cancel()
         launchJob = scope.launch {
-            try {
-                current.progress.animateTo(0f, Motion.zoomBack)
-            } finally {
-                if (zoom === current) zoom = null
-            }
+            current.progress.animateTo(0f, Motion.zoomBack)
+            if (zoom === current) zoom = null
         }
     }
 
