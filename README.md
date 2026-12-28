@@ -38,26 +38,41 @@ Needs Android 8.0 or newer.
 
 ## Make it the default launcher
 
-In the welcome screens or in **Settings › Default Launcher**, choose ATV Launcher when the TV asks. TVs differ here,
-so there are fallbacks:
+Choose ATV Launcher in the welcome screens or in **Settings › Default Launcher**. On some TVs that is all.
 
-**The TV never asks.** Set it over adb:
+On many it is not: Android lets a TV's own launcher outrank every app you install, so Home keeps opening the old one
+even though ATV Launcher is selected. There are two ways around that.
 
-```sh
-adb shell cmd package set-home-activity dev.atv.launcher/.HomeActivity
-```
-
-**The Home button still opens the old launcher.** Google TV and some brands hard-wire it. Turn on
-**ATV Launcher Home button** in the TV's *Settings › Accessibility*. It handles only the Home button and can bring this
-launcher back whenever the stock one appears. It does not read what is on the screen. If the TV blocks the switch for
-sideloaded apps, allow it over adb first (Android 13 and newer):
+**1. The Home button service (no computer needed).** Turn on **ATV Launcher Home button** in the TV's *Settings ›
+Accessibility*. Home then opens ATV Launcher, pressing it twice opens the app switcher, and holding it opens Control
+Center above any app. The service handles only the Home button and does not read what is on the screen. If the TV blocks the
+switch because the app was sideloaded (Android 13 and newer), allow it over adb first:
 
 ```sh
 adb shell appops set dev.atv.launcher ACCESS_RESTRICTED_SETTINGS allow
 ```
 
-**You want to go back.** Choose the old launcher in the TV's settings, or uninstall ATV Launcher. Nothing on the TV
-is changed or removed, so the stock launcher simply returns.
+**2. Switch the old launcher off over adb.** Do this only after ATV Launcher is installed and opens properly.
+
+```sh
+adb shell cmd package set-home-activity dev.atv.launcher/.HomeActivity
+adb shell pm disable-user --user 0 com.google.android.tvlauncher        # Android TV
+adb shell pm disable-user --user 0 com.google.android.apps.tv.launcherx # Google TV
+```
+
+Use the line that matches your TV. Other brands use other names; this prints yours:
+
+```sh
+adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
+```
+
+**Going back.** If you switched the old launcher off, switch it on again *before* you uninstall ATV Launcher, or the TV is
+left without a Home Screen:
+
+```sh
+adb shell pm enable com.google.android.tvlauncher
+adb shell cmd package set-home-activity com.google.android.tvlauncher/.MainActivity
+```
 
 ## Continue Watching
 
