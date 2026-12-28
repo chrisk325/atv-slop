@@ -23,6 +23,7 @@ import dev.atv.launcher.ui.home.HomeState
 import dev.atv.launcher.ui.overlay.HostActions
 import dev.atv.launcher.ui.overlay.SaverOverlay
 import dev.atv.launcher.ui.overlay.WelcomeOverlay
+import dev.atv.launcher.ui.settings.SettingsOverlay
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -118,10 +119,20 @@ class HomeActivity : ComponentActivity(), HostActions {
     }
 
     private fun handle(intent: Intent): Boolean {
-        if (!intent.getBooleanExtra(EXTRA_SAVER, false)) return false
-        intent.removeExtra(EXTRA_SAVER)
-        state.openSaver()
-        return true
+        if (intent.getBooleanExtra(EXTRA_SAVER, false)) {
+            intent.removeExtra(EXTRA_SAVER)
+            state.openSaver()
+            return true
+        }
+        if (intent.getBooleanExtra(EXTRA_SETTINGS, false)) {
+            intent.removeExtra(EXTRA_SETTINGS)
+            if (state.overlays.top !is SettingsOverlay) {
+                state.overlays.closeAll()
+                state.overlays.push(SettingsOverlay(state))
+            }
+            return true
+        }
+        return false
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -168,6 +179,7 @@ class HomeActivity : ComponentActivity(), HostActions {
 
     companion object {
         const val EXTRA_SAVER = "saver"
+        const val EXTRA_SETTINGS = "settings"
         private const val DOUBLE_PRESS_MS = 420L
     }
 }

@@ -1,0 +1,41 @@
+<resources>
+    <string name="cc_power_off">Power Off</string>
+    <string name="cc_sleep">Sleep</string>
+    <string name="cc_sleep_needs_service">To switch the screen off from here, turn on the Home Button Service in Settings › Default Launcher.</string>
+    <string name="cc_wifi">Wi-Fi</string>
+    <string name="cc_ethernet">Ethernet</string>
+    <string name="cc_network">Network</string>
+    <string name="cc_connected">Connected</string>
+    <string name="cc_vpn">VPN</string>
+    <string name="cc_offline">Offline</string>
+    <string name="cc_tv_speakers">TV Speakers</string>
+    <string name="cc_do_not_disturb">Do Not Disturb</string>
+    <string name="cc_sleep_timer">Sleep Timer</string>
+    <string name="cc_sleep_in">Sleep in</string>
+    <plurals name="cc_minutes_short">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <plurals name="cc_minutes_left">
+        <item quantity="one">%1$d min left</item>
+        <item quantity="other">%1$d min left</item>
+    </plurals>
+    <plurals name="cc_minutes">
+        <item quantity="one">%1$d Minute</item>
+        <item quantity="other">%1$d Minutes</item>
+    </plurals>
+    <plurals name="cc_hours">
+        <item quantity="one">%1$d Hour</item>
+        <item quantity="other">%1$d Hours</item>
+    </plurals>
+    <string name="cc_off">Off</string>
+    <string name="cc_cancel_timer">Cancel Timer</string>
+    <string name="cc_launcher_settings">Launcher Settings</string>
+    <string name="cc_tv_settings">TV Settings</string>
+    <string name="cc_remotes">Remotes and Devices</string>
+    <string name="cc_controllers">Game Controllers</string>
+    <string name="cc_accessibility">Accessibility</string>
+    <string name="cc_search">Search</string>
+    <string name="cc_screen_saver">Screen Saver</string>
+    <string name="cc_manage_profiles">Manage Profiles</string>
+</resources>

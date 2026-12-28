@@ -1,0 +1,172 @@
+<resources>
+    <string name="set_on">On</string>
+    <string name="set_off">Off</string>
+    <string name="set_yes">Yes</string>
+    <string name="set_no">No</string>
+    <string name="set_automatic">Automatic</string>
+    <string name="set_automatic_now">Automatic (%1$s)</string>
+    <plurals name="set_items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="set_minutes">
+        <item quantity="one">%1$d Minute</item>
+        <item quantity="other">%1$d Minutes</item>
+    </plurals>
+
+    <!-- Default launcher -->
+    <string name="set_home">Default Launcher</string>
+    <string name="set_home_desc">Make this the screen your TV shows when you press Home.</string>
+    <string name="set_home_state">Default Launcher</string>
+    <string name="set_home_state_yes">Pressing Home brings you here.</string>
+    <string name="set_home_state_no">Your TV still uses another launcher when you press Home.</string>
+    <string name="set_make_default">Make Default</string>
+    <string name="set_make_default_desc">Opens your TV’s own setting. Choose ATV Launcher there, and select Always if it asks.</string>
+    <string name="set_home_button">Home Button Service</string>
+    <string name="set_home_button_desc">Makes the Home button work like the TV button on a Siri Remote, in every app: press for Home, press twice for the app switcher, hold for Control Center. It also lets Control Center turn the screen off.\n\nIn Accessibility, choose ATV Launcher Home button and turn it on. Only the Home button is handled; screen content is never read.</string>
+    <string name="set_replace_stock">Replace Stock Launcher</string>
+    <string name="set_replace_stock_desc">For TVs that insist on their own launcher: whenever it appears, you are brought back here.</string>
+    <string name="set_replace_stock_needs">For TVs that insist on their own launcher: whenever it appears, you are brought back here. Turn on the Home Button Service first.</string>
+    <string name="set_other_ways">Other Ways</string>
+    <string name="set_other_ways_desc">If your TV has no setting for this, a computer on the same network can do it.</string>
+    <string name="set_adb_connect_title">1. Connect a computer</string>
+    <string name="set_adb_connect">On the TV, open Settings › System › About and select the build number seven times. Then turn on USB or network debugging in Developer Options. On the computer, install Android’s platform tools and run:</string>
+    <string name="set_adb_default_title">2. Make ATV Launcher the default</string>
+    <string name="set_adb_default">Accept the request that appears on the TV, then run:</string>
+    <string name="set_adb_stock_title">3. Turn off the stock launcher (optional)</string>
+    <string name="set_adb_stock">Only if Home still opens the old launcher, and at your own risk: some TVs need it for updates or inputs. Check that ATV Launcher works first. The second command brings it back.</string>
+
+    <!-- Dock -->
+    <string name="set_dock_desc">Choose which apps sit in the dock, and in which order. The app you focus there fills the top of the Home Screen with what you were watching.</string>
+    <string name="set_dock_count">%1$d of %2$d</string>
+    <string name="set_dock_reorder">Reorder Dock</string>
+    <string name="set_dock_reorder_desc">Move the apps in the dock above.</string>
+    <string name="set_dock_empty">The dock is empty. Select an app below to add it.</string>
+    <string name="set_dock_hint_pick">Press OK to pick up an app. Press Back when you’re done.</string>
+    <string name="set_dock_hint_move">Press Left or Right to move it, then OK to put it down.</string>
+    <string name="set_dock_hint_browse">Select the apps you want in the dock.</string>
+    <string name="set_dock_full">The dock holds %1$d apps. Remove one first.</string>
+    <string name="set_dock_apps">Apps</string>
+    <string name="set_dock_in">In the dock. Select to move it to the Home Screen.</string>
+    <string name="set_dock_out">Select to add it to the dock.</string>
+
+    <!-- Hidden apps -->
+    <string name="set_hidden">Hidden Apps</string>
+    <string name="set_hidden_desc">Hidden apps stay installed but don’t appear on the Home Screen.</string>
+    <string name="set_hidden_none">None</string>
+    <string name="set_hidden_state">Hidden</string>
+    <string name="set_shown_state">Shown</string>
+    <string name="set_hidden_app">Hidden. Select to show it on the Home Screen again.</string>
+    <string name="set_shown_app">Shown on the Home Screen. Select to hide it.</string>
+
+    <!-- Appearance -->
+    <string name="set_appearance">Appearance</string>
+    <string name="set_appearance_desc">Light or dark, icon size, glass, motion and sounds.</string>
+    <string name="set_theme_desc">Menus and Settings can be light or dark. Automatic follows your TV.</string>
+    <string name="set_light">Light</string>
+    <string name="set_dark">Dark</string>
+    <string name="set_icon_size">Icon Size</string>
+    <string name="set_icon_size_desc">Large icons are easier to read from far away. The dock then holds five apps instead of six.</string>
+    <string name="set_icon_default">Default</string>
+    <string name="set_icon_large">Large</string>
+    <string name="set_glass">Liquid Glass</string>
+    <string name="set_glass_desc">How the dock, menus and Control Center are drawn. Automatic starts with the best look this TV supports and steps down if animations ever stutter.</string>
+    <string name="set_glass_limited">This TV’s Android version has no live glass effects, so glass is drawn with artwork that was blurred in advance. It looks almost the same and is the smoothest option.</string>
+    <string name="set_glass_automatic_desc">Starts with the best look this TV supports and steps down if animations ever stutter. Selecting this again starts over.</string>
+    <string name="set_glass_liquid">Liquid</string>
+    <string name="set_glass_liquid_desc">Blur, refraction and light along the edges. Needs a fast graphics chip.</string>
+    <string name="set_glass_frosted">Frosted</string>
+    <string name="set_glass_frosted_desc">Blur without refraction.</string>
+    <string name="set_glass_performance">Performance</string>
+    <string name="set_glass_performance_desc">Artwork blurred in advance and no live effects. The smoothest option.</string>
+    <string name="set_reduce_motion">Reduce Motion</string>
+    <string name="set_reduce_motion_desc">Replaces zooming, tilting and sliding with simple fades.</string>
+    <string name="set_sounds">Navigation Sounds</string>
+    <string name="set_sounds_desc">Soft clicks as you move and select.</string>
+
+    <!-- Top Shelf -->
+    <string name="set_shelf">Top Shelf</string>
+    <string name="set_shelf_desc">The area above the dock. It shows Continue Watching and other content from the app you focus.</string>
+    <string name="set_shelf_access">Access to TV Programs</string>
+    <string name="set_shelf_access_desc">Apps publish Continue Watching to your TV. Allow access so it can appear here.</string>
+    <string name="set_shelf_unsupported">This device has no place for apps to publish Continue Watching, so the Top Shelf shows app artwork only.</string>
+    <string name="set_allowed">Allowed</string>
+    <string name="set_allow">Allow</string>
+    <string name="set_unavailable">Not Available</string>
+    <string name="set_shelf_style">Style</string>
+    <string name="set_shelf_style_desc">Show a row of things to continue above the dock, or let the artwork have the whole screen.</string>
+    <string name="set_shelf_row">Continue Watching</string>
+    <string name="set_shelf_row_desc">A row of things to continue appears above the dock.</string>
+    <string name="set_shelf_full">Full Screen</string>
+    <string name="set_shelf_full_desc">Artwork only. Press Up in the dock to browse it.</string>
+    <string name="set_shelf_apps">Show content from</string>
+    <string name="set_shelf_app_desc">%1$s. Turn this off to show the app’s artwork instead.</string>
+    <string name="set_shelf_empty">Apps that publish content appear here once you have used them.</string>
+    <string name="set_shelf_restore">Show Removed Items Again</string>
+    <string name="set_shelf_restore_desc">Brings back everything you removed from the Top Shelf.</string>
+
+    <!-- Screen saver -->
+    <string name="set_saver">Screen Saver</string>
+    <string name="set_saver_desc">Shows moving artwork when you haven’t pressed anything for a while.</string>
+    <string name="set_saver_after">Start After</string>
+    <string name="set_saver_after_desc">Only while the Home Screen is showing, and never while something is playing.</string>
+    <string name="set_never">Never</string>
+    <string name="set_saver_artwork">Artwork</string>
+    <string name="set_saver_artwork_desc">Slowly moving artwork from your apps.</string>
+    <string name="set_saver_drift">Drift</string>
+    <string name="set_saver_drift_desc">Soft drifting colors that need no network.</string>
+    <string name="set_saver_now">Start Now</string>
+    <string name="set_saver_now_desc">Press any button to come back.</string>
+    <string name="set_saver_system">Use as TV Screen Saver</string>
+    <string name="set_saver_system_desc">Opens your TV’s screen saver setting, where you can choose ATV Launcher for every app.</string>
+
+    <!-- Profiles -->
+    <string name="set_profiles">Profiles</string>
+    <string name="set_profiles_desc">Everyone at home can have their own dock and Home Screen. Switch in Control Center.</string>
+    <string name="set_profile_current">Current</string>
+    <string name="set_profile_desc">Rename this profile, change its color or switch to it.</string>
+    <string name="set_profile_use">Switch to This Profile</string>
+    <string name="set_profile_rename">Rename</string>
+    <string name="set_profile_name">Name</string>
+    <string name="set_profile_color">Color</string>
+    <string name="set_profile_delete">Delete Profile</string>
+    <string name="set_profile_delete_title">Delete “%1$s”?</string>
+    <string name="set_profile_delete_message">Its dock and Home Screen layout are deleted too. Your apps stay installed.</string>
+    <string name="set_profile_add">Add Profile</string>
+    <string name="set_profile_add_desc">The new profile starts with a copy of the current Home Screen.</string>
+    <string-array name="set_colors">
+        <item>Blue</item>
+        <item>Pink</item>
+        <item>Orange</item>
+        <item>Green</item>
+        <item>Purple</item>
+        <item>Teal</item>
+        <item>Yellow</item>
+        <item>Graphite</item>
+    </string-array>
+
+    <!-- The rest -->
+    <string name="set_playing">Now Playing</string>
+    <string name="set_playing_desc">Shows what is playing in Control Center, with playback controls. Android allows this only for apps with notification access; notifications themselves are ignored.</string>
+    <string name="set_playing_adb">Your TV has no setting for this. A computer can allow it with:\n\n%1$s</string>
+    <string name="set_reset">Reset Home Screen</string>
+    <string name="set_reset_desc">Puts all apps of this profile back in their original order. Folders are removed and hidden apps appear again.</string>
+    <string name="set_reset_title">Reset Home Screen?</string>
+    <string name="set_reset_confirm">Reset</string>
+    <string name="set_tv">TV Settings</string>
+    <string name="set_tv_desc">Network, picture, sound, accounts and everything else that belongs to your TV.</string>
+    <string name="set_about">About</string>
+    <string name="set_about_desc">Version and credits.</string>
+    <string name="set_version">Version</string>
+    <string name="set_device">TV</string>
+    <string name="set_android">Android</string>
+    <string name="set_glass_credit">Glass</string>
+    <string name="set_glass_credit_value">Backdrop</string>
+    <string name="set_glass_credit_desc">The liquid glass is drawn with Backdrop by Kyant0.\n\ngithub.com/Kyant0/AndroidLiquidGlass\nApache License 2.0</string>
+    <string name="set_font_credit">Font</string>
+    <string name="set_font_credit_value">Inter</string>
+    <string name="set_font_credit_desc">Inter by Rasmus Andersson.\n\nrsms.me/inter\nSIL Open Font License 1.1</string>
+    <string name="set_icon_credit">Icons</string>
+    <string name="set_icon_credit_value">Lucide</string>
+    <string name="set_icon_credit_desc">Lucide icons.\n\nlucide.dev\nISC License</string>
+</resources>
