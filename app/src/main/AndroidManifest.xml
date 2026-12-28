@@ -65,7 +65,7 @@
             android:screenOrientation="landscape"
             android:stateNotNeeded="true"
             android:taskAffinity="">
-            <intent-filter android:priority="2">
+            <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -91,7 +91,8 @@
             android:name=".service.HomeKeyService"
             android:exported="true"
             android:label="@string/home_service_label"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:process=":keys">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
             </intent-filter>

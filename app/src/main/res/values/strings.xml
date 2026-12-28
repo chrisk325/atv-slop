@@ -26,6 +26,9 @@
     <string name="remove_from_shelf">Remove from Continue Watching</string>
     <string name="cannot_open">This can’t be opened on this TV</string>
     <string name="no_home_setting">This TV has no setting for the Home app. See Settings › Default Launcher for other ways.</string>
+    <string name="outranked_title">One More Step</string>
+    <string name="outranked_message">ATV Launcher is selected, but this TV gives its own launcher priority. Turn on “ATV Launcher Home button” under Accessibility and Home will open ATV Launcher.</string>
+    <string name="outranked_confirm">Open Accessibility</string>
     <string name="home_service_label">ATV Launcher Home button</string>
     <string name="home_service_description">Makes the Home button work like the TV button on a Siri Remote: press for Home, press twice for the app switcher, hold for Control Center. Only the Home button is handled; screen content is never read.</string>
     <string name="media_service_label">ATV Launcher Now Playing</string>

@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import dev.atv.launcher.model.HomeLayout
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 import java.util.UUID
 import kotlin.reflect.KProperty
 
@@ -36,10 +37,19 @@ class Settings(context: Context) {
     var saverMinutes by int("saver_minutes", 5)
     var sounds by bool("sounds", true)
     var reduceMotion by bool("reduce_motion", false)
-    var overrideStockLauncher by bool("override_stock", false)
     var welcomed by bool("welcomed", false)
     var shelfDisabled by set("shelf_disabled")
     var hiddenShelfItems by set("shelf_hidden_items")
+
+    /** A file instead of a preference, because the Home button service reads it from its own process. */
+    private val overrideMarker = File(context.filesDir, OVERRIDE_MARKER)
+    private var overrides by mutableStateOf(overrideMarker.exists())
+    var overrideStockLauncher: Boolean
+        get() = overrides
+        set(value) {
+            overrides = value
+            if (value) overrideMarker.createNewFile() else overrideMarker.delete()
+        }
 
     var profiles: List<Profile> by mutableStateOf(loadProfiles())
         private set
@@ -104,5 +114,9 @@ class Settings(context: Context) {
             state = value
             save(value)
         }
+    }
+
+    companion object {
+        const val OVERRIDE_MARKER = "override_stock_launcher"
     }
 }

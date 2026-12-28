@@ -5,23 +5,29 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
+import android.graphics.Shader
 import android.util.LruCache
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.net.toUri
 import dev.atv.launcher.model.ShelfItem
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
 
 /**
  * One full-screen artwork in the three forms the Home Screen needs. The blurred versions are
@@ -132,10 +138,17 @@ class ArtLoader(private val context: Context, private val apps: AppsRepository) 
         }
         val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         Canvas(out).apply {
-            val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
+            val paint = Paint(Paint.FILTER_BITMAP_FLAG)
             drawBitmap(background, null, Rect(0, 0, w, h), paint)
-            val pw = h * poster.width / poster.height
-            drawBitmap(poster, null, Rect(w - pw - 120, 0, w - 120, h), paint)
+            // Flush right, melting into the backdrop on the left so no hard edge shows.
+            val left = w - h * poster.width / poster.height
+            val fade = left + (w - left) * 0.45f
+            val layer = saveLayer(left.toFloat(), 0f, w.toFloat(), h.toFloat(), null)
+            drawBitmap(poster, null, Rect(left, 0, w, h), paint)
+            paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+            paint.shader = LinearGradient(left.toFloat(), 0f, fade, 0f, 0, Color.BLACK, Shader.TileMode.CLAMP)
+            drawRect(left.toFloat(), 0f, w.toFloat(), h.toFloat(), paint)
+            restoreToCount(layer)
         }
         background.recycle()
         poster.recycle()

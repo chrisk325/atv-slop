@@ -15,11 +15,13 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
+import dev.atv.launcher.data.Access
 import dev.atv.launcher.data.ShelfRepository
 import dev.atv.launcher.ui.FrameWatch
 import dev.atv.launcher.ui.Remote
 import dev.atv.launcher.ui.home.HomeScreen
 import dev.atv.launcher.ui.home.HomeState
+import dev.atv.launcher.ui.overlay.ConfirmOverlay
 import dev.atv.launcher.ui.overlay.HostActions
 import dev.atv.launcher.ui.overlay.SaverOverlay
 import dev.atv.launcher.ui.overlay.WelcomeOverlay
@@ -56,6 +58,15 @@ class HomeActivity : ComponentActivity(), HostActions {
     }
     private val homeRequest = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         graph.refreshAccess()
+        if (graph.defaultHome.isOutranked && !Access.homeButton(this)) {
+            state.overlays.push(
+                ConfirmOverlay(
+                    title = getString(R.string.outranked_title),
+                    message = getString(R.string.outranked_message),
+                    confirm = getString(R.string.outranked_confirm),
+                ) { open(Access.homeButtonIntent) },
+            )
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

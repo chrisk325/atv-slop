@@ -1,21 +1,25 @@
 package dev.atv.launcher
 
+import android.app.ActivityManager
 import android.app.Application
 import android.content.Context
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Shader
-import android.os.Handler
-import android.os.Looper
+import android.os.Build
+import android.os.Process
+import android.os.SystemClock
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asImageBitmap
+import dev.atv.launcher.data.Access
 import dev.atv.launcher.data.AppEntry
 import dev.atv.launcher.data.AppsRepository
 import dev.atv.launcher.data.ArtLoader
@@ -31,6 +35,7 @@ import dev.atv.launcher.data.blurred
 import dev.atv.launcher.data.drawBitmap
 import dev.atv.launcher.data.pauseAllMedia
 import dev.atv.launcher.data.toGpu
+import dev.atv.launcher.model.FolderItem
 import dev.atv.launcher.model.HomeLayout
 import dev.atv.launcher.model.ShelfItem
 import dev.atv.launcher.service.HomeKeyService
@@ -47,7 +52,16 @@ class LauncherApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        graph.start()
+        // The Home button service lives in a process of its own and needs none of this.
+        if (isMainProcess()) graph.start()
+    }
+
+    private fun isMainProcess(): Boolean {
+        val name = if (Build.VERSION.SDK_INT >= 28) getProcessName() else {
+            getSystemService(ActivityManager::class.java).runningAppProcesses
+                ?.firstOrNull { it.pid == Process.myPid() }?.processName
+        }
+        return name == null || name == packageName
     }
 
     override fun onTrimMemory(level: Int) {
@@ -178,7 +192,7 @@ class Graph(val app: Application) {
         tileJob = scope.launch {
             // Dock first, then the grid in reading order: what is visible appears first.
             val order = layout.dock.map { it.id } +
-                layout.grid.flatMap { (it as? dev.atv.launcher.model.FolderItem)?.apps ?: listOf(it.id) } +
+                layout.grid.flatMap { (it as? FolderItem)?.apps ?: listOf(it.id) } +
                 layout.hidden
             for (id in order) {
                 val app = apps[id] ?: continue
@@ -249,7 +263,7 @@ class Graph(val app: Application) {
         sleepAt = 0
         if (minutes <= 0) return
         val duration = minutes * 60_000L
-        sleepAt = android.os.SystemClock.uptimeMillis() + duration
+        sleepAt = SystemClock.uptimeMillis() + duration
         sleepJob = scope.launch {
             delay(duration)
             sleepAt = 0
@@ -260,17 +274,17 @@ class Graph(val app: Application) {
     /** Turns the screen off when the Home button service is on; otherwise pauses and goes Home. */
     fun sleepNow(): Boolean {
         pauseAllMedia(app)
-        val service = HomeKeyService.instance
-        if (service != null && android.os.Build.VERSION.SDK_INT >= 28 &&
-            service.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
-        ) return true
+        if (Build.VERSION.SDK_INT >= 28 && Access.homeButton(app)) {
+            app.sendBroadcast(
+                Intent(HomeKeyService.ACTION_SLEEP).setPackage(app.packageName).addFlags(Intent.FLAG_RECEIVER_FOREGROUND),
+            )
+            return true
+        }
         app.startActivity(
-            android.content.Intent(app, HomeActivity::class.java)
-                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            Intent(app, HomeActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra(HomeActivity.EXTRA_SAVER, true),
         )
         return false
     }
-
-    fun post(block: () -> Unit) = Handler(Looper.getMainLooper()).post(block)
 }

@@ -98,6 +98,14 @@ class DefaultHome(private val context: Context) {
                 ?.activityInfo?.packageName == context.packageName
         }
 
+    /**
+     * The user picked us, yet Home still opens the stock launcher: Android lets a preinstalled
+     * launcher declare a priority that installed apps cannot match.
+     */
+    val isOutranked: Boolean
+        get() = Build.VERSION.SDK_INT >= 29 && !isDefault &&
+            context.getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_HOME) == true
+
     /** The system's own "change Home app" screens, best first. */
     fun requestIntents(): List<Intent> = buildList {
         if (Build.VERSION.SDK_INT >= 29) {

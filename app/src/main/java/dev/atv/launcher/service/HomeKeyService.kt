@@ -1,19 +1,28 @@
 package dev.atv.launcher.service
 
 import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
+import androidx.core.content.ContextCompat
 import dev.atv.launcher.HomeActivity
 import dev.atv.launcher.OverlayActivity
-import dev.atv.launcher.graph
+import dev.atv.launcher.data.Settings
+import java.io.File
 
 /**
  * Optional. Makes the remote's Home button behave like the TV button on a Siri Remote everywhere:
  * press for Home, press twice for the app switcher, hold for Control Center. It can also bring this
  * launcher forward when a TV insists on opening its stock launcher. It never reads screen content.
+ *
+ * It runs in its own small process: Android gives a key filter half a second to answer and otherwise
+ * hands the press to the stock launcher, so it must not share a thread with a UI that may be busy.
  */
 class HomeKeyService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
@@ -27,12 +36,21 @@ class HomeKeyService : AccessibilityService() {
         )
     }
 
-    override fun onServiceConnected() {
-        instance = this
+    private val sleepReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (Build.VERSION.SDK_INT >= 28) performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        ContextCompat.registerReceiver(
+            this, sleepReceiver, IntentFilter(ACTION_SLEEP), ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
     }
 
     override fun onDestroy() {
-        if (instance === this) instance = null
+        unregisterReceiver(sleepReceiver)
         super.onDestroy()
     }
 
@@ -54,7 +72,8 @@ class HomeKeyService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
-        if (event.packageName?.toString() in STOCK_LAUNCHERS && graph.settings.overrideStockLauncher) goHome()
+        if (event.packageName?.toString() !in STOCK_LAUNCHERS) return
+        if (File(filesDir, Settings.OVERRIDE_MARKER).exists()) goHome()
     }
 
     override fun onInterrupt() = Unit
@@ -67,6 +86,9 @@ class HomeKeyService : AccessibilityService() {
     )
 
     companion object {
+        /** Sent by the launcher to put the TV to sleep, which only a service like this may do. */
+        const val ACTION_SLEEP = "dev.atv.launcher.SLEEP"
+
         private const val HOLD_MS = 450L
 
         private val STOCK_LAUNCHERS = setOf(
@@ -77,9 +99,5 @@ class HomeKeyService : AccessibilityService() {
             "com.mitv.tvhome.atv",
             "com.android.tv.launcher",
         )
-
-        /** The running service, if the user enabled it. Used to put the TV to sleep. */
-        var instance: HomeKeyService? = null
-            private set
     }
 }
