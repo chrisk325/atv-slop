@@ -53,7 +53,7 @@ private class ZoomPainter(private val zoom: LaunchZoom, private val art: TileArt
         val radius = zoom.corner * h / from.height * (1f - p)
 
         val appear = if (overIcon) 1f else (p / 0.08f).coerceAtMost(1f)
-        val melt = smooth(0.10f, 0.62f, p)
+        val melt = smooth(0.40f, 0.94f, p)
 
         if (p < 1f) drawRect(Color.Black, alpha = 0.45f * p)
         if (art != null && shader != null && melt < 1f) {
@@ -70,7 +70,7 @@ private class ZoomPainter(private val zoom: LaunchZoom, private val art: TileArt
         val fill = if (art == null) appear else melt
         if (fill > 0f) {
             drawRoundRect(
-                color = lerp(launchColor, LaunchBlack, smooth(0.55f, 1f, p)),
+                color = lerp(launchColor, LaunchBlack, smooth(0.70f, 1f, p)),
                 topLeft = Offset(left, top),
                 size = Size(w, h),
                 cornerRadius = CornerRadius(radius),
@@ -78,7 +78,7 @@ private class ZoomPainter(private val zoom: LaunchZoom, private val art: TileArt
             )
         }
         val glyph = art?.glyph
-        val glyphAlpha = appear * (1f - smooth(0.72f, 1f, p))
+        val glyphAlpha = appear * (1f - smooth(0.80f, 1f, p))
         if (glyph != null && glyphAlpha > 0f) {
             val scale = lerp(from.height * density, size.height * 0.42f, p) / glyph.height
             withTransform({
