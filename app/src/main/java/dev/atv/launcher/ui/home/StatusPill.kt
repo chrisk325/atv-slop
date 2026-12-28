@@ -1,16 +1,13 @@
 package dev.atv.launcher.ui.home
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,8 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -37,14 +32,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.atv.launcher.R
 import dev.atv.launcher.data.NetworkKind
-import dev.atv.launcher.data.Profile
 import dev.atv.launcher.ui.glass.artGlass
 import dev.atv.launcher.ui.overlay.ControlCenterOverlay
-import dev.atv.launcher.ui.theme.Label
+import dev.atv.launcher.ui.theme.Avatar
 import dev.atv.launcher.ui.theme.LocalPalette
 import dev.atv.launcher.ui.theme.textStyle
 
@@ -107,7 +100,7 @@ internal fun StatusPill(stage: HomeStage, modifier: Modifier = Modifier) {
             maxLines = 1,
             color = { lerp(palette.text, palette.focusText, state.status.value.coerceIn(0f, 1f)) },
         )
-        ProfileAvatar(graph.settings.profile, 50f)
+        Avatar(graph.settings.profile, Modifier.size(50.dp))
     }
 }
 
@@ -127,35 +120,4 @@ private fun StatusIcon(@DrawableRes icon: Int, state: HomeState) {
             }
         },
     )
-}
-
-/** Gradients for [Profile.color], top to bottom. */
-val ProfileColors: List<Pair<Color, Color>> = listOf(
-    Color(0xFF6FB6FF) to Color(0xFF1F6BFF),
-    Color(0xFFFF9BC4) to Color(0xFFF0397F),
-    Color(0xFFFFC46B) to Color(0xFFFF7A1A),
-    Color(0xFF7BE495) to Color(0xFF1FA85A),
-    Color(0xFFC79BFF) to Color(0xFF7A3FF0),
-    Color(0xFFFF8F87) to Color(0xFFE5322D),
-    Color(0xFF6FE3E1) to Color(0xFF1598A6),
-    Color(0xFFB9BDC7) to Color(0xFF6B707C),
-)
-
-/** A profile's round picture: its colour with the initial, or a person when it has no name. */
-@Composable
-fun ProfileAvatar(profile: Profile, size: Float, modifier: Modifier = Modifier) {
-    val brush = remember(profile.color) {
-        val (top, bottom) = ProfileColors[profile.color.mod(ProfileColors.size)]
-        Brush.verticalGradient(listOf(top, bottom))
-    }
-    Box(modifier.size(size.dp).background(brush, CircleShape), contentAlignment = Alignment.Center) {
-        val initial = profile.name.trim().firstOrNull()?.uppercase()
-        if (initial != null) {
-            Label(initial, size * 0.5f, weight = FontWeight.SemiBold, color = Color.White)
-        } else {
-            val painter = painterResource(R.drawable.ic_user)
-            val tint = remember { ColorFilter.tint(Color.White) }
-            Spacer(Modifier.size((size * 0.72f).dp).drawBehind { with(painter) { draw(this@drawBehind.size, colorFilter = tint) } })
-        }
-    }
 }
