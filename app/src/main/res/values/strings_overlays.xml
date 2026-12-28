@@ -1,0 +1,18 @@
+<resources>
+    <string name="folder_hint">Press Play/Pause to rearrange</string>
+    <string name="folder_hint_moving">Move with the arrows, then press OK</string>
+
+    <string name="switcher_empty">No Recent Apps</string>
+
+    <string name="welcome_title">Welcome</string>
+    <string name="welcome_body">Everything you watch and play, together on one beautiful Home Screen.</string>
+    <string name="welcome_start">Get Started</string>
+    <string name="welcome_shelf_title">Continue Watching</string>
+    <string name="welcome_shelf_body">Nuvio, YouTube and other apps tell your TV what you were watching. Allow access to “TV listings” to pick up where you left off, right above the Dock.</string>
+    <string name="welcome_shelf_allow">Allow Access</string>
+    <string name="welcome_shelf_skip">Skip</string>
+    <string name="welcome_home_title">Your New Home</string>
+    <string name="welcome_home_body">Make this your default launcher, so the Home button on your remote always brings you here.</string>
+    <string name="welcome_home_set">Set as Default</string>
+    <string name="welcome_home_skip">Not Now</string>
+</resources>
